@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Soundboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #b9e5f0;
+            padding: 30px;
+        }
+
+        .btn {
+            padding: 15px 20px;
+            width: 180px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #02ce83;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #3b78c7;
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+    <h1>🎵 Simple Soundboard</h1>
+
+    <button class="btn" onclick="playSound('dog')">Dog 🐶</button>
+    <button class="btn" onclick="playSound('clap')">Clap 👏</button>
+    <button class="btn" onclick="playSound('pop')">Pop 🔵</button>
+    <button class="btn" onclick="playSound('drums')">Drums 🥁</button>
+    <button class="btn" onclick="playSound('cat')">Cat 🐱</button>
+    <button class="btn" onclick="playSound('car')">Car 🚗🔥</button>
+
+    <br><br>
+
+    <label><b>Volume</b></label>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+
+    <script>
+        var sounds = {
+            dog: new Audio("dog.mp3"),
+            clap: new Audio("clap.mp3"),
+            pop: new Audio("pop.mp3"),
+            drums: new Audio("drums.mp3"),
+            cat: new Audio("cat.mp3"),
+            car: new Audio("car.mp3")
+        };
+
+        function playSound(name) {
+            var v = document.getElementById("volume").value;
+
+            sounds[name].volume = v;      
+            sounds[name].currentTime = 0; 
+            sounds[name].play();          
+        }
+    </script>
+
+</body>
+</html>
